@@ -710,8 +710,8 @@ var FCG_CAMERAS = [
     credit: { org: 'CineD', tester: 'Gunther Machu (with Florian Milz)', title: 'RED V-RAPTOR 8K VV Lab Test', date: '2022-11-03', url: 'https://www.cined.com/red-v-raptor-8k-vv-lab-test-rolling-shutter-dynamic-range-and-latitude-plus-video/' },
     circuits: [
       { name: 'ISO 800', baseISO: 800, isos: [800, 1280, 1600, 2000, 3200], isoMode: 'clip',
-        clipCV: 841, dr2: 13.4, dr1: 14.9, grayCV: 341.3, grayNominal: true,
-        sources: { range: 'Clip: CineD\'s Xyla waveform, top patch at about 841 (Imatest max=54656, 853, is the brightest single channel). Range: CineD Imatest sheet, 8K R3D HQ ISO 800 (dated 2022-10-15).', gray: 'Not metered yet. RED Log3G10 published 18% gray (1/3, code 341) used until a metered gray card is added. (The Nikon ZR metered a full stop higher than this.)', iso: 'ISO 1280, 1600 and 2000 presets added at the author\'s request. R3D ISO is set in the decode: gray stays, clip moves with ISO. CineD notes the V-RAPTOR has no defined native ISO.' } }
+        clipCV: 841, dr2: 13.4, dr1: 14.9, grayCV: 304,
+        sources: { range: 'Clip: CineD\'s Xyla waveform, top patch at about 841 (Imatest max=54656, 853, is the brightest single channel). Range: CineD Imatest sheet, 8K R3D HQ ISO 800 (dated 2022-10-15). Checked on the author\'s camera, 2026-12-01: an R3D decoded at ISO 3200 clips at 976 (app predicts 979), which is 838 at ISO 800.', gray: 'Metered 18% card on the author\'s camera, 2026-12-01, T-stop lenses set by eye between marks: 304 at ISO 800 (299, 299, 289 at 1600, 2000, 3200). About 0.6 stop under RED\'s published 341.', iso: 'ISO 1280, 1600 and 2000 presets added at the author\'s request. R3D ISO is set in the decode: gray stays, clip moves with ISO (both checked on the author\'s camera). CineD notes the V-RAPTOR has no defined native ISO.' } }
     ]
   },
   {
