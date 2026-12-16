@@ -73,6 +73,33 @@ var FCG_CAMERAS = [
     ]
   },
   {
+    id: 'red-vraptor-8ks35-log3g10', make: 'RED', model: 'V-RAPTOR 8K S35', mode: 'R3D, Log3G10', curve: 'log3g10',
+    credit: { org: 'CineD', tester: 'Gunther Machu (with Florian Milz)', title: 'RED V-RAPTOR 8K S35, CineD Lab Database', date: '2025-06-04', url: 'https://www.cined.com/camera-database/?camera=V-RAPTOR-8K-S35' },
+    circuits: [
+      { name: 'ISO 800', baseISO: 800, isos: [800, 1280, 1600, 2000], isoMode: 'clip',
+        clipCV: 909, dr2: 13.4, dr1: 14.8, grayCV: 341.3, grayNominal: true,
+        sources: { range: 'Clip: top patch on the Imatest density plot, about 909 (plus or minus 4). Imatest max=59136 (923) is the brightest single channel. No waveform checked. Range: CineD Imatest sheet, 8K DCI R3D ISO 800 (dated 2025-06-04).', gray: 'Not metered yet. RED Log3G10 published 18% gray (1/3, code 341) used until a metered gray card is added. (The V-RAPTOR 8K VV metered 304.)', iso: 'R3D ISO is set in the decode: gray stays, clip moves with ISO. No ISO 3200 preset: clip would land above 1023, so red could never show.' } }
+    ]
+  },
+  {
+    id: 'red-komodox-log3g10', make: 'RED', model: 'KOMODO-X', mode: 'R3D, Log3G10', curve: 'log3g10',
+    credit: { org: 'CineD', tester: 'Gunther Machu (with Florian Milz)', title: 'RED KOMODO-X Lab Test', date: '2024-07-25', url: 'https://www.cined.com/red-komodo-x-lab-test-dynamic-range-and-exposure-latitude/' },
+    circuits: [
+      { name: 'ISO 800', baseISO: 800, isos: [800, 1280, 1600, 2000, 3200], isoMode: 'clip',
+        clipMax: 55232, clipOf: 65535, dr2: 12.9, dr1: 14.5, grayCV: 341.3, grayNominal: true,
+        sources: { range: 'CineD Imatest sheet, 6K R3D HQ ISO 800 (dated 2024-07-16). Clip is max= (862); the sheet\'s density plot agrees within reading error. No waveform checked. CineD notes the range includes about one stop of highlight recovery (brightness only, no color).', gray: 'Not metered yet. RED Log3G10 published 18% gray (1/3, code 341) used until a metered gray card is added. (The V-RAPTOR 8K VV metered 304.)', iso: 'R3D ISO is set in the decode: gray stays, clip moves with ISO. Same ISO list as the V-RAPTOR 8K VV.' } }
+    ]
+  },
+  {
+    id: 'red-komodo-log3g10', make: 'RED', model: 'KOMODO 6K', mode: 'R3D, Log3G10', curve: 'log3g10',
+    credit: { org: 'CineD', tester: 'Gunther Machu', title: 'RED KOMODO 6K Lab Test', date: '2021-01-18', url: 'https://www.cined.com/red-komodo-6k-lab-test-dynamic-range-and-latitude-test/' },
+    circuits: [
+      { name: 'ISO 800', baseISO: 800, isos: [800, 1280, 1600, 2000, 3200], isoMode: 'clip',
+        clipMax: 53632, clipOf: 65535, dr2: 12.5, dr1: 13.6, grayCV: 341.3, grayNominal: true,
+        sources: { range: 'CineD Imatest sheet, 6K R3D HQ ISO 800 (dated 2021-01-19, the corrected decode). Clip is max= (837); the sheet\'s density plot agrees within reading error. No waveform checked. In-camera ProRes 422 HQ 4K is a separate mode (max=55488, 866, DR 12.2 / 13.5, not included). CineD notes highlight recovery in the top patches.', gray: 'Not metered yet. RED Log3G10 published 18% gray (1/3, code 341) used until a metered gray card is added. (The V-RAPTOR 8K VV metered 304.)', iso: 'R3D ISO is set in the decode: gray stays, clip moves with ISO. Same ISO list as the V-RAPTOR 8K VV.' } }
+    ]
+  },
+  {
     id: 'bmd-ursacine12klf-gen5', make: 'Blackmagic', model: 'URSA Cine 12K LF', mode: 'BRAW 12K 3:2, Film Gen 5', curve: 'bmdgen5',
     credit: { org: 'CineD', tester: 'Gunther Machu (with Florian Milz)', title: 'Blackmagic URSA Cine 12K LF Lab Test', date: '2024-11-11', url: 'https://www.cined.com/?p=361372' },
     circuits: [

@@ -181,3 +181,12 @@ console.log(`${n} checks passed`);
   near(F.legalToFullCV(54144 / 65535 * 1023), 58432 / 65535 * 1023, 0.5, 'A35 ProRes clip = ARRIRAW clip after legal expansion');
   const p = { curve: 'logc4', baseISO: 800, isoMode: 'clip', clipCV: k.clipCV, greyCV: 285, dr2: k.dr2, dr1: k.dr1, floorKnown: true, greyBand: 0.17, pictureStops: 1, lutSize: 33 };
   { const m = F.buildModel(p, 3200); ok(m.clipOutOfRange || m.clipCV > 1010, 'A35 EI 3200 luma clip at the LogC4 top, as the 1022 sheet shows'); } console.log('A35 checks ok'); }
+// RED bodies added from Imatest sheets, 2026-12-16: numbers as printed, and red must be reachable in every exported preset
+{ const DB = require('./cameras.js'), want = { 'V-RAPTOR 8K S35': [909, 13.4, 14.8, 4], 'KOMODO-X': [862.2, 12.9, 14.5, 5], 'KOMODO 6K': [837.2, 12.5, 13.6, 5] };
+  for (const [model, [clip, d2, d1, presets]] of Object.entries(want)) {
+    const c = DB.find(x => x.make === 'RED' && x.model === model), k = c.circuits[0], cv = k.clipMax ? k.clipMax / k.clipOf * 1023 : k.clipCV;
+    near(cv, clip, 0.1, model + ' clip'); ok(k.dr2 === d2 && k.dr1 === d1, model + ' DR as printed');
+    const e = F.exportOmni([{ make: c.make, model, curve: c.curve, baseISO: 800, isoList: k.isos, isoMode: k.isoMode, clipCV: cv, greyCV: k.grayCV, dr2: d2, dr1: d1, floorKnown: true, greyBand: 0.17, pictureStops: 1, lutSize: 33 }]);
+    ok(e.presets === presets, model + ' preset count');
+    for (const f of e.files.filter(f => f.name.endsWith('.tfc4'))) ok(JSON.parse(f.text).ranges.some(r => r.rgba.r === '1' && r.rgba.g === '0' && r.rgba.b === '0'), f.name + ' has red');
+  } console.log(`${n} checks passed in total`); }
