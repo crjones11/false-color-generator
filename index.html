@@ -660,11 +660,11 @@ var FCG_CAMERAS = [
     credit: { org: 'CineD', tester: 'Gunther Machu', title: 'Nikon ZR Lab Test', date: '2025-10-23', url: 'https://www.cined.com/nikon-zr-lab-test-rolling-shutter-dynamic-range-and-exposure-latitude/' },
     circuits: [
       { name: 'Low base (ISO 800)', baseISO: 800, isos: [800, 1600], isoMode: 'clip',
-        clipMax: 50880, clipOf: 65535, dr2: 10.2, dr1: 11.5, grayCV: 406,
-        sources: { range: 'CineD lab test, Imatest sheet, ISO 800', gray: 'Metered gray card, R3D frame, 2026-11-12', iso: 'Clip shift confirmed with an ISO 1600 frame' } },
+        clipCV: 790, dr2: 10.2, dr1: 11.5, grayCV: 406,
+        sources: { range: 'Clip: the author\'s R3D frames pile up at 792 (ISO 800 and 6400) and 723 (ISO 3200). Set to 790 so clipped highlights land inside red; Imatest max=50880 (794) sat just above them and red never showed. Range: CineD lab test, Imatest sheet, ISO 800', gray: 'Metered gray card, R3D frame, 2026-11-12', iso: 'Clip shift confirmed with an ISO 1600 frame' } },
       { name: 'High base (ISO 6400)', baseISO: 6400, isos: [3200, 6400], isoMode: 'clip',
-        clipMax: 50880, clipOf: 65535, dr2: 9.16, dr1: 10.9, grayCV: 399,
-        sources: { range: 'CineD lab test, Imatest sheet, ISO 6400', gray: 'Metered gray card, R3D frame, 2026-11-12', iso: 'Clip shift confirmed with an ISO 3200 frame' } }
+        clipCV: 790, dr2: 9.16, dr1: 10.9, grayCV: 399,
+        sources: { range: 'Clip: the author\'s R3D frames pile up at 792 (ISO 800 and 6400) and 723 (ISO 3200). Set to 790 so clipped highlights land inside red; Imatest max=50880 (794) sat just above them and red never showed. Range: CineD lab test, Imatest sheet, ISO 6400', gray: 'Metered gray card, R3D frame, 2026-11-12', iso: 'Clip shift confirmed with an ISO 3200 frame' } }
     ]
   },
   {

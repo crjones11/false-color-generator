@@ -190,3 +190,10 @@ console.log(`${n} checks passed`);
     ok(e.presets === presets, model + ' preset count');
     for (const f of e.files.filter(f => f.name.endsWith('.tfc4'))) ok(JSON.parse(f.text).ranges.some(r => r.rgba.r === '1' && r.rgba.g === '0' && r.rgba.b === '0'), f.name + ' has red');
   } console.log(`${n} checks passed in total`); }
+// Nikon ZR: the author's clipped R3D frames must land in red in the exported OmniScope presets
+{ const c = require('./cameras.js').find(x => x.model === 'ZR'), seen = { 800: 792, 1600: 861.9, 3200: 722.9, 6400: 792 };
+  for (const k of c.circuits) for (const iso of k.isos) {
+    const m = F.buildModel({ make: c.make, model: c.model, curve: c.curve, baseISO: k.baseISO, isoMode: k.isoMode, clipCV: k.clipCV, greyCV: k.grayCV, dr2: k.dr2, dr1: k.dr1, greyBand: 0.17 }, iso);
+    const red = Math.min(...JSON.parse(F.makeTfc4(m)).ranges.filter(r => r.rgba.r === '1' && r.rgba.g === '0' && r.rgba.b === '0').map(r => +r.pos)) * 10.23;
+    ok(red < seen[iso] - 1 && red > seen[iso] - 4, `ZR ISO ${iso}: red from ${red.toFixed(1)}, frame clip ${seen[iso]}`); console.log(`ZR ISO ${iso}: red from ${red.toFixed(1)}, frames clip at ${seen[iso]}`);
+  } console.log(`${n} checks passed in total`); }
