@@ -1,3 +1,5 @@
+<img src="icons/icon.svg" alt="False Color Generator icon" width="128">
+
 # False Color Generator
 
 A browser-based tool that builds false color LUTs for a specific camera and ISO. Warm colors count down the stops left before clipping, cool colors count up the stops above the noise floor, green marks metered middle gray, and the picture shows through in gray around it.
